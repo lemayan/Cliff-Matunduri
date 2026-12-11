@@ -32,7 +32,7 @@ export function getSiteUrl(): string {
     return `https://${process.env.VERCEL_URL.trim().replace(/\/+$/, "")}`;
   }
   if (process.env.NODE_ENV === "production") {
-    return "https://cliff-matunduri.dennismayan.workers.dev";
+    return "https://cliff-matunduri.advocatecliff.workers.dev";
   }
   return "http://localhost:3000";
 }
