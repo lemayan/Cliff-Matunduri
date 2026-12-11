@@ -31,9 +31,16 @@ export function getSiteUrl(): string {
   if (process.env.VERCEL_URL?.trim()) {
     return `https://${process.env.VERCEL_URL.trim().replace(/\/+$/, "")}`;
   }
+  if (process.env.NODE_ENV === "production") {
+    return "https://cliff-matunduri.dennismayan.workers.dev";
+  }
   return "http://localhost:3000";
 }
 
 export function isConfiguredProductionDomain(): boolean {
-  return Boolean(process.env.NEXT_PUBLIC_SITE_URL?.trim() || process.env.VERCEL_URL?.trim());
+  return Boolean(
+    process.env.NEXT_PUBLIC_SITE_URL?.trim() ||
+      process.env.VERCEL_URL?.trim() ||
+      process.env.NODE_ENV === "production"
+  );
 }

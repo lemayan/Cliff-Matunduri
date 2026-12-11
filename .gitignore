@@ -5,6 +5,8 @@
 
 # Next.js
 /.next/
+/.open-next/
+/.wrangler/
 /out/
 
 # Production

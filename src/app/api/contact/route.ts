@@ -186,6 +186,17 @@ export async function POST(request: NextRequest) {
     }
   }
 
+  if (process.env.NODE_ENV === "production") {
+    return NextResponse.json(
+      {
+        ok: false,
+        error:
+          "The contact form is not configured for email delivery. Please contact cliffnyandusi3@gmail.com directly.",
+      },
+      { status: 503 }
+    );
+  }
+
   // Local/unconfigured-SMTP fallback: persist validated inquiry securely in .data/
   const dataDir = path.join(process.cwd(), ".data");
   const logFile = path.join(dataDir, "contact-submissions.ndjson");
