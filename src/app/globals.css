@@ -1,0 +1,161 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-manrope), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+:root,
+[data-theme="dark"] {
+  --bg-primary: #101010;
+  --bg-secondary: #151514;
+  --bg-surface: #191919;
+  --bg-surface-elevated: #21201d;
+  --bg-hero-glow: rgba(185, 154, 96, 0.08);
+  --text-primary: #f5f2ea;
+  --text-secondary: #cec8ba;
+  --text-muted: #929292;
+  --accent-gold: #b99a60;
+  --accent-gold-hover: #d6bd8e;
+  --accent-gold-text: #d6bd8e;
+  --accent-gold-line: rgba(185, 154, 96, 0.35);
+  --btn-primary-bg: #b99a60;
+  --btn-primary-text: #101010;
+  --btn-primary-hover: #d6bd8e;
+  --btn-secondary-border: rgba(245, 242, 234, 0.24);
+  --btn-secondary-hover-border: #b99a60;
+  --border-subtle: rgba(245, 242, 234, 0.11);
+  --border-strong: rgba(185, 154, 96, 0.45);
+  --nav-backdrop: rgba(16, 16, 16, 0.86);
+  --frame-matte: #171715;
+  --shadow-editorial: 0 28px 70px rgba(0, 0, 0, 0.48);
+  --input-bg: #151514;
+  --status-success-bg: rgba(185, 154, 96, 0.12);
+  --status-success-border: rgba(185, 154, 96, 0.45);
+  --status-error-bg: rgba(188, 86, 78, 0.12);
+  --status-error-border: rgba(214, 114, 105, 0.5);
+  --status-error-text: #f0a8a1;
+}
+
+[data-theme="light"] {
+  --bg-primary: #f5f2ea;
+  --bg-secondary: #ede8dc;
+  --bg-surface: #eae3d4;
+  --bg-surface-elevated: #fbf9f4;
+  --bg-hero-glow: rgba(185, 154, 96, 0.11);
+  --text-primary: #141413;
+  --text-secondary: #3c3933;
+  --text-muted: #5d5951;
+  --accent-gold: #876830;
+  --accent-gold-hover: #6d5222;
+  --accent-gold-text: #7d602a;
+  --accent-gold-line: rgba(141, 110, 52, 0.34);
+  --btn-primary-bg: #161615;
+  --btn-primary-text: #f5f2ea;
+  --btn-primary-hover: #2d2b26;
+  --btn-secondary-border: rgba(20, 20, 19, 0.24);
+  --btn-secondary-hover-border: #876830;
+  --border-subtle: rgba(20, 20, 19, 0.12);
+  --border-strong: rgba(135, 104, 48, 0.45);
+  --nav-backdrop: rgba(245, 242, 234, 0.88);
+  --frame-matte: #e6dfd0;
+  --shadow-editorial: 0 24px 60px rgba(20, 20, 19, 0.08);
+  --input-bg: #fbf9f4;
+  --status-success-bg: rgba(135, 104, 48, 0.1);
+  --status-success-border: rgba(135, 104, 48, 0.45);
+  --status-error-bg: rgba(164, 54, 46, 0.08);
+  --status-error-border: rgba(164, 54, 46, 0.4);
+  --status-error-text: #8c2720;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 220ms ease, color 220ms ease;
+  overflow-x: clip;
+}
+
+/* Subtle archival atmosphere without interfering with text or photos */
+.editorial-surface-grain {
+  background-image: radial-gradient(
+    circle at 80% 12%,
+    var(--bg-hero-glow) 0%,
+    transparent 52%
+  );
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+  letter-spacing: -0.015em;
+}
+
+.gold-rule {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    var(--accent-gold-line) 0%,
+    var(--border-subtle) 75%,
+    transparent 100%
+  );
+}
+
+.gold-rule-center {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--accent-gold-line) 35%,
+    var(--accent-gold-line) 65%,
+    transparent 100%
+  );
+}
+
+::selection {
+  background-color: rgba(185, 154, 96, 0.28);
+  color: var(--text-primary);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 3px;
+}
+
+.theme-icon-sun {
+  display: block;
+}
+
+.theme-icon-moon {
+  display: none;
+}
+
+[data-theme="light"] .theme-icon-sun {
+  display: none;
+}
+
+[data-theme="light"] .theme-icon-moon {
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
