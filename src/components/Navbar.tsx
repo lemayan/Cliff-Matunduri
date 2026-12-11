@@ -2,13 +2,14 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
+import { Menu, MessageCircle, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import {
   BRAND_NAME,
   CONTACT_EMAIL,
   CONTACT_PHONE_DISPLAY,
   CONTACT_PHONE_HREF,
+  CONTACT_WHATSAPP_HREF,
   NAV_ITEMS,
   PROFESSIONAL_DESIGNATION,
 } from "@/lib/site";
@@ -161,6 +162,13 @@ export function Navbar() {
                   className="underline-offset-4 hover:text-[var(--text-primary)] hover:underline"
                 >
                   {CONTACT_PHONE_DISPLAY}
+                </a>
+                <a
+                  href={CONTACT_WHATSAPP_HREF}
+                  className="inline-flex items-center gap-1.5 underline-offset-4 hover:text-[var(--text-primary)] hover:underline"
+                >
+                  <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                  WhatsApp
                 </a>
               </div>
             </nav>

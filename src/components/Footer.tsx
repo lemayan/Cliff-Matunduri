@@ -1,11 +1,12 @@
 import Link from "next/link";
-import { ArrowUpRight, Mail, Phone } from "lucide-react";
+import { ArrowUpRight, Mail, MessageCircle, Phone } from "lucide-react";
 import {
   ADMISSION_DATE_DISPLAY,
   BRAND_NAME,
   CONTACT_EMAIL,
   CONTACT_PHONE_DISPLAY,
   CONTACT_PHONE_HREF,
+  CONTACT_WHATSAPP_HREF,
   NAV_ITEMS,
   PROFESSIONAL_DESIGNATION,
 } from "@/lib/site";
@@ -74,6 +75,13 @@ export function Footer() {
               >
                 <Phone className="h-4 w-4 shrink-0 text-[var(--accent-gold)]" strokeWidth={1.6} aria-hidden="true" />
                 <span>{CONTACT_PHONE_DISPLAY}</span>
+              </a>
+              <a
+                href={CONTACT_WHATSAPP_HREF}
+                className="flex items-center gap-3 text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)]"
+              >
+                <MessageCircle className="h-4 w-4 shrink-0 text-[var(--accent-gold)]" strokeWidth={1.6} aria-hidden="true" />
+                <span>WhatsApp chat</span>
               </a>
               <div className="pt-1 lg:pt-2">
                 <Link

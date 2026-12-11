@@ -1,7 +1,13 @@
 "use client";
 
 import React, { useState } from "react";
-import { AlertCircle, CheckCircle2, Loader2, Send } from "lucide-react";
+import { AlertCircle, CheckCircle2, Loader2, MessageCircle, Send } from "lucide-react";
+import {
+  CONTACT_EMAIL,
+  CONTACT_PHONE_DISPLAY,
+  CONTACT_PHONE_HREF,
+  CONTACT_WHATSAPP_HREF,
+} from "@/lib/site";
 
 const TOPICS = [
   "Corporate Governance & Company Secretarial",
@@ -158,17 +164,25 @@ export function ContactForm() {
             <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">
               For urgent matters, you may also correspond directly via{" "}
               <a
-                href="mailto:cliffnyandusi3@gmail.com"
+                href={`mailto:${CONTACT_EMAIL}`}
                 className="font-medium text-[var(--text-primary)] underline underline-offset-4"
               >
-                cliffnyandusi3@gmail.com
+                {CONTACT_EMAIL}
               </a>{" "}
               or{" "}
               <a
-                href="tel:+254725405914"
+                href={CONTACT_PHONE_HREF}
                 className="font-medium text-[var(--text-primary)] underline underline-offset-4"
               >
-                +254 725 405 914
+                {CONTACT_PHONE_DISPLAY}
+              </a>
+              {" "}or{" "}
+              <a
+                href={CONTACT_WHATSAPP_HREF}
+                className="inline-flex items-center gap-1 font-medium text-[var(--text-primary)] underline underline-offset-4"
+              >
+                <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                WhatsApp
               </a>
               .
             </p>

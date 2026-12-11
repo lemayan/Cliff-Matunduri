@@ -15,6 +15,7 @@ import {
   CONTACT_EMAIL,
   CONTACT_PHONE_DISPLAY,
   CONTACT_PHONE_HREF,
+  CONTACT_WHATSAPP_HREF,
   PROFESSIONAL_DESIGNATION,
 } from "@/lib/site";
 
@@ -363,6 +364,12 @@ export default function HomePage() {
                       className="transition-colors hover:text-[var(--text-primary)]"
                     >
                       {CONTACT_PHONE_DISPLAY}
+                    </a>
+                    <a
+                      href={CONTACT_WHATSAPP_HREF}
+                      className="transition-colors hover:text-[var(--text-primary)]"
+                    >
+                      WhatsApp
                     </a>
                   </div>
                 </div>

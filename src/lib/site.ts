@@ -12,6 +12,7 @@ export const ADMISSION_DATE_ISO = "2026-12-11";
 export const CONTACT_EMAIL = "cliffnyandusi3@gmail.com";
 export const CONTACT_PHONE_DISPLAY = "+254 725 405 914";
 export const CONTACT_PHONE_HREF = "tel:+254725405914";
+export const CONTACT_WHATSAPP_HREF = "https://wa.me/254725405914";
 
 export const NAV_ITEMS: readonly NavItem[] = [
   { label: "Home", href: "/" },

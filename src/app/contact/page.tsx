@@ -1,4 +1,4 @@
-import { Building2, Mail, Phone, ShieldCheck } from "lucide-react";
+import { Building2, Mail, MessageCircle, Phone, ShieldCheck } from "lucide-react";
 import { ContactForm } from "@/components/ContactForm";
 import { EditorialReveal, PageHeader } from "@/components/MotionPrimitives";
 import { buildPageMetadata } from "@/lib/seo";
@@ -8,6 +8,7 @@ import {
   CONTACT_EMAIL,
   CONTACT_PHONE_DISPLAY,
   CONTACT_PHONE_HREF,
+  CONTACT_WHATSAPP_HREF,
   PROFESSIONAL_DESIGNATION,
 } from "@/lib/site";
 
@@ -80,6 +81,25 @@ export default function ContactPage() {
                         className="mt-1 block text-base font-medium text-[var(--text-primary)] transition-colors hover:text-[var(--accent-gold-text)]"
                       >
                         {CONTACT_PHONE_DISPLAY}
+                      </a>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-4 border-b border-[var(--border-subtle)] pb-6">
+                    <MessageCircle
+                      className="mt-1 h-5 w-5 shrink-0 text-[var(--accent-gold)]"
+                      strokeWidth={1.6}
+                      aria-hidden="true"
+                    />
+                    <div>
+                      <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--text-muted)]">
+                        WhatsApp
+                      </p>
+                      <a
+                        href={CONTACT_WHATSAPP_HREF}
+                        className="mt-1 block text-base font-medium text-[var(--text-primary)] transition-colors hover:text-[var(--accent-gold-text)]"
+                      >
+                        Start a WhatsApp chat
                       </a>
                     </div>
                   </div>
